@@ -2,6 +2,9 @@
   "name": "stats",
   "version": "1.0.0",
   "main": "index.ts",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "build": "esbuild index.ts --bundle --platform=node --log-level=warning --log-override:direct-eval=info --outfile=bin/index.js",
     "stats": "npm run build && node bin/index.js stats",
@@ -17,7 +20,7 @@
     "core": "*"
   },
   "devDependencies": {
-    "@types/node": "^18.15.11",
+    "@types/node": "^24",
     "esbuild": "^0.17.14"
   }
 }

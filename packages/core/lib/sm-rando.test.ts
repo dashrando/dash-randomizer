@@ -1,34 +1,9 @@
 import { getPreset } from "./presets";
-import { generateSeedPatch, getSeedNumber, Patch } from "./sm-rando";
+import { generateSeedPatch, getSeedNumber } from "./sm-rando";
 import { generateSeed } from "./graph/fill";
+import { patchToString } from "../helpers/patch-to-string";
 import fs from "fs";
 import path from "path";
-
-export const patchToString = (patch: Patch) => {
-  const arrayToString = (array: Uint8Array) => {
-    return Array.from(array)
-      .map((byte) => byte.toString(16).padStart(2, "0"))
-      .join("");
-  };
-  return patch
-    .map((p) => {
-      const addr = p[0].toString(16).padStart(6, "0");
-      const len = p[1] === 1 ? "" : ` ${p[1]}`;
-      return `${addr}${len} ${arrayToString(p[2])}`;
-    })
-    .join("\n");
-};
-
-function sortLines(inputString: string) {
-  // Split the input string into an array of lines
-  const lines = inputString.split("\n");
-
-  // Sort the lines
-  lines.sort();
-
-  // Join the sorted lines back into a single string with newlines
-  return lines.join("\n");
-}
 
 describe("getSeedNumber", () => {
   const MAX_SEED = 1000000;

@@ -4,10 +4,13 @@
   "description": "",
   "main": "./index.ts",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "build": "ts-node lib/graph/data/base/compile.ts",
     "format": "prettier --write .",
-    "test": "jest"
+    "test": "vitest run"
   },
   "exports": {
     ".": {
@@ -31,12 +34,11 @@
     "idb-keyval": "^6.2.0"
   },
   "devDependencies": {
-    "@types/jest": "^29.5.12",
     "esbuild": "^0.17.14",
     "esbuild-serve": "^1.0.1",
-    "jest": "^29.7.0",
     "prettier": "^2.8.7",
-    "ts-jest": "^29.2.0",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.3",
+    "vitest": "^4.1.11"
   }
 }
