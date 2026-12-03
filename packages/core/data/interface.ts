@@ -185,3 +185,7 @@ export const DASH_CLASSIC_PATCHES = [
     patch: PATCHES.Room_PreBotwoon_Patch_01
   },
 ];
+
+export const CUSTOM_PLMS = {
+  SaveStationMini: 0x2768C,
+};
