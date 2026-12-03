@@ -3,8 +3,9 @@ import { AreaCounts, Location, getArea, getLocations } from "./locations";
 import { Item, ItemType } from "./items";
 import { Edge, Graph, computeCRC32, encodeSeed } from "..";
 import doors, { isAreaEdge, isBossEdge } from "../data/doors";
-import { DASH_CLASSIC_PATCHES, TABLE_FLAGS } from "../data/interface";
+import { CUSTOM_PLMS, DASH_CLASSIC_PATCHES, TABLE_FLAGS } from "../data/interface";
 import {
+  FastMode,
   MajorDistributionMode,
   MapLayout,
   Options,
@@ -262,6 +263,14 @@ export const generateSeedPatch = (
       TABLE_FLAGS.NoFanfare,
       U16toBytes(options.DisableFanfare ? 0x1 : 0x0)
     );
+
+    if (options.fastMode != FastMode.Disabled) {
+      encodeBytes(
+        seedPatch,
+        CUSTOM_PLMS.SaveStationMini + 21,
+        U8toBytes(0x02)
+      )
+    }
   }
 
   //-----------------------------------------------------------------
