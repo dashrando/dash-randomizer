@@ -167,7 +167,7 @@ export interface GenerateSeedParams extends GenerateSeedSettings {
   'seed-mode': 'random' | 'fixed',
   seed: number,
   fanfare: 'off' | 'on', 
-  'fast-mode': 'disabled' | 'qol' | 'dangerous', 
+  'fast-mode': 'disabled' | 'convenient' | 'dangerous', 
 }
 
 export interface GenerateFormParams extends GenerateSeedParams {
@@ -511,7 +511,7 @@ export default function Form() {
       if (data['bosses-known'] == 'on') {
         options.BossesKnown = true;
       }
-      if (data['fast-mode'] == 'qol') {
+      if (data['fast-mode'] == 'convenient') {
         options.fastMode = FastMode.QoL;
       } else if (data['fast-mode'] == 'dangerous') {
         options.fastMode = FastMode.DangerouslyFast;
@@ -839,7 +839,7 @@ export default function Form() {
               <Select
                 options={[
                   { label: 'Disabled', value: 'disabled' },
-                  { label: 'QoL', value: 'qol' },
+                  { label: 'Conveniently Fast', value: 'convenient' },
                   { label: 'Dangerously Fast', value: 'dangerous' },
                 ]}
                 name="fast-mode"
