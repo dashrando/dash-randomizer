@@ -15,7 +15,7 @@ const getCrypto = () => {
 };
 
 export async function getSignature(data: Uint8Array) {
-  const value = await getCrypto().subtle.digest("SHA-256", data);
+  const value = await getCrypto().subtle.digest("SHA-256", new Uint8Array(data));
   return toHexString(value);
 }
 

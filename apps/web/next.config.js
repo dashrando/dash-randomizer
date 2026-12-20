@@ -1,25 +1,11 @@
-const { withSentryConfig } = require("@sentry/nextjs");
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 const enableSentry = process.env.ENABLE_SENTRY || false;
 
-const sentryConfig = {
-  silent: true,
-  org: "dashrando",
-  project: "web",
-}
-
-const sentryOpts = {
-  widenClientFileUpload: true,
-  transpileClientSDK: true,
-  tunnelRoute: "/monitoring",
-  hideSourceMaps: true,
-  disableLogger: true,
-}
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
+  env: {
+    ENABLE_SENTRY: process.env.ENABLE_SENTRY || "",
   },
   redirects: async () => {
     return [
@@ -134,5 +120,16 @@ const nextConfig = {
 };
 
 module.exports = enableSentry
-  ? withSentryConfig(nextConfig, sentryConfig, sentryOpts)
+  ? withSentryConfig(nextConfig, {
+      silent: true,
+      org: "dashrando",
+      project: "web",
+      widenClientFileUpload: true,
+      tunnelRoute: "/monitoring",
+      webpack: {
+        treeshake: {
+          removeDebugLogging: true,
+        },
+      },
+    })
   : nextConfig;

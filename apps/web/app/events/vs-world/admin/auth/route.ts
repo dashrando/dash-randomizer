@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 
 export async function GET(req: Request) {
   try {
-    const cookieStore = cookies()
+    const cookieStore = await cookies()
     const token = cookieStore.get('dash-auth')?.value as string|undefined
     const secret = process.env.ADMIN_SECRET
     const isAdmin = token && token === secret

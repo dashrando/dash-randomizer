@@ -7,7 +7,8 @@ import { hashToParams } from '@/lib/settings'
 import { notFound } from 'next/navigation'
 import { getSeedData } from '@/lib/seed-data'
 
-export async function generateMetadata({ params }: { params : { seed: string }}) {
+export async function generateMetadata(props: { params : Promise<{ seed: string }>}) {
+  const params = await props.params;
   const data = await getSeedData(params.seed, false)
   if (!data) {
     return {
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: { params : { seed: string }})
   }
 }
 
-export default async function SeedPage({ params }: { params : { seed: string }}) {
+export default async function SeedPage(props: { params : Promise<{ seed: string }>}) {
+  const params = await props.params;
   const data = await getSeedData(params.seed, false)
   if (!data) {
     return notFound()

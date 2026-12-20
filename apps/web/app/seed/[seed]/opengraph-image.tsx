@@ -140,7 +140,8 @@ export const getSeedImage = async (data: SeedData) => {
   );
 }
 
-export default async function Image({ params }: { params: { seed: string } }) {
+export default async function Image(props: { params: Promise<{ seed: string }> }) {
+  const params = await props.params
   const data = await getSeedData(params.seed)
   if (!data) {
     return getErrorImage(params.seed)

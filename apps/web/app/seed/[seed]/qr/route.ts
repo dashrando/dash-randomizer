@@ -1,7 +1,8 @@
 import type { NextRequest } from 'next/server'
 import QRCode from 'qrcode'
 
-export async function GET(req: NextRequest, { params }: { params: { seed: string }}) {
+export async function GET(req: NextRequest, props: { params: Promise<{ seed: string }>}) {
+  const params = await props.params;
   const seedURL = new URL(req.nextUrl.href.replace('/qr', ''))
   const url = seedURL.href
   const svg = await QRCode.toString(url, { type: 'svg', margin: 0 })

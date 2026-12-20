@@ -7,7 +7,8 @@ import { hashToParams } from '@/lib/settings'
 import { getSeedData } from '@/lib/seed-data'
 import { getSpoiler } from '@/lib/spoiler'
 
-export default async function RaceSeedSpoilerPage({ params }: { params: { seed: string } }) {
+export default async function RaceSeedSpoilerPage(props: { params: Promise<{ seed: string }> }) {
+  const params = await props.params;
   const { seed } = params
   const data = await getSeedData(seed)
   if (!data) {
