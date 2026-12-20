@@ -7,21 +7,21 @@ This is a monorepo which consists of all the DASH projects, which are located in
 
 ## Local Development
 ### Dependencies
-First install the dependencies for the monorepo. [Node.js](https://nodejs.org/) v18 is required.
+First install the dependencies for the monorepo. [Node.js](https://nodejs.org/) 26.x is required.
 ```sh
-npm install
+pnpm install
 ```
 
-This monorepo is powered by [Turborepo](https://turbo.build/repo). You will need to follow their [installation instructions](https://turbo.build/repo/docs/installing) and ensure it is installed.
+This monorepo is powered by [Turborepo](https://turbo.build/repo).
 
 ### Running Apps
 To run all apps in parallel, you will need to run the `dev` command.
 ```sh
-npm run dev
+pnpm run dev
 ```
 
 If you only want to run a single app, you will need to go to that folder and run the `dev` command there. For example, to run the website, you would do something similar to the following.
 ```sh
 cd apps/web
-npm run dev
+pnpm run dev
 ```

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "next dev",
@@ -15,7 +15,7 @@
     "@radix-ui/react-tabs": "^1.0.3",
     "@radix-ui/react-tooltip": "^1.0.7",
     "@sentry/nextjs": "^7.77.0",
-    "@types/node": "^24",
+    "@types/node": "26.6.12",
     "@types/react": "18.0.31",
     "@types/react-dom": "18.0.11",
     "@vercel/edge-config": "^0.4.1",
@@ -24,7 +24,7 @@
     "class-variance-authority": "^0.5.1",
     "clsx": "^1.2.1",
     "cmdk": "^0.2.0",
-    "core": "*",
+    "core": "workspace:*",
     "date-fns": "^2.30.0",
     "date-fns-tz": "^2.0.1",
     "eslint": "8.37.0",
@@ -34,7 +34,6 @@
     "lz-string": "^1.5.0",
     "nanoid": "^5.0.7",
     "next": "^14.0.1",
-    "partysocket": "^0.0.25",
     "prettier": "^2.8.7",
     "qrcode": "^1.5.3",
     "react": "18.2.0",
@@ -57,7 +56,6 @@
     "@types/react-transition-group": "^4.4.6",
     "eslint-config-prettier": "^8.8.0",
     "eslint-config-turbo": "^1.9.3",
-    "eslint-plugin-react": "^7.32.2",
-    "partykit": "^0.0.81"
+    "eslint-plugin-react": "^7.32.2"
   }
 }

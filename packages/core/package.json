@@ -5,7 +5,7 @@
   "main": "./index.ts",
   "private": true,
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "build": "ts-node lib/graph/data/base/compile.ts",
@@ -29,6 +29,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "buffer": "6.0.3",
     "file-saver": "^2.0.5",
     "got": "^12.6.0",
     "idb-keyval": "^6.2.0"

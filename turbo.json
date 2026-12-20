@@ -1,17 +1,37 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://v2-11-17.turborepo.dev/schema.json",
   "globalDependencies": ["**/.env.*local"],
-  "pipeline": {
+  "globalEnv": [
+    "ENABLE_SENTRY",
+    "NEXT_PUBLIC_VERCEL_ENV",
+    "NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF",
+    "ADMIN_SECRET",
+    "GIT_BRANCH",
+    "GIT_REPO",
+    "KV_REST_API_URL",
+    "KV_REST_API_TOKEN"
+  ],
+  "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "env": ["ENABLE_SENTRY", "NEXT_PUBLIC_VERCEL_ENV", "NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF", "NEXT_PUBLIC_PARTYKIT_HOST", "ADMIN_SECRET"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+      "env": [
+        "ENABLE_SENTRY",
+        "NEXT_PUBLIC_VERCEL_ENV",
+        "NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF",
+        "ADMIN_SECRET",
+        "GIT_BRANCH",
+        "GIT_REPO",
+        "KV_REST_API_URL",
+        "KV_REST_API_TOKEN"
+      ],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "lint": {
       "outputs": []
     },
     "dev": {
-      "cache": false
+      "cache": false,
+      "persistent": true
     },
     "test": {}
   }
