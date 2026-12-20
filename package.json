@@ -2,10 +2,6 @@
   "name": "dash-turbo",
   "version": "0.0.0",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -14,15 +10,15 @@
     "test": "turbo run test"
   },
   "devDependencies": {
-    "prettier": "latest",
-    "turbo": "latest"
+    "prettier": "2.8.8",
+    "turbo": "2.11.17"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": "26.x"
   },
   "dependencies": {
     "class-variance-authority": "^0.4.0",
     "clsx": "^1.2.1"
   },
-  "packageManager": "npm@8.19.4"
+  "packageManager": "pnpm@12.30.1"
 }

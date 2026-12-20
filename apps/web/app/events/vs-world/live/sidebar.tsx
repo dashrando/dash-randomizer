@@ -11,9 +11,6 @@ import useLiveRace from '@/app/hooks/useLiveRace'
 import useAdmin from '@/app/hooks/useAdmin'
 import Button from '@/app/components/button'
 import { toast } from 'sonner'
-import usePartySocket from 'partysocket/react'
-import { PARTYKIT_HOST } from '@/lib/env'
-import { PartyKitFetch } from '@/lib/partykit'
 
 const Runner = ({ children }: PropsWithChildren) => <span style={{ color: 'var(--color-highlight)' }}>{children}</span>
 
@@ -53,7 +50,6 @@ const AdminLivePanel = ({ id }: { id: number }) => {
         })
         if (res.ok) {
           toast(`Race ${id} was set to live`)
-          await PartyKitFetch('vs-world', { id })
         }
       }}>
         <Button variant="primary">Go Live</Button>
@@ -83,17 +79,9 @@ const Race = ({ id, runners, status, time, admin = false }: RaceProps) => (
 )
 
 export default function LiveSidebar() {
-  const { data: live, mutate: fetchLive } = useLiveRace()
+  const { data: live } = useLiveRace()
   const { isAdmin } = useAdmin()
 
-  usePartySocket({
-    host: PARTYKIT_HOST,
-    room: 'vs-world',
-    onMessage(event) {
-      console.log('message', event.data)
-      fetchLive()
-    },
-  })
   return (
     <aside className={styles.sidebar}>
       <div className={styles.schedule}>

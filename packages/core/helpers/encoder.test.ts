@@ -2,9 +2,9 @@ import { generateSeed } from "../data";
 import { getAllPresets } from "../lib/presets";
 import { generateSeedPatch } from "../lib/sm-rando";
 import { decodeSeed, encodeSeed } from "./encoder";
+import { patchToString } from "./patch-to-string";
 import fs from "fs";
 import path from "path";
-import { patchToString } from "../lib/sm-rando.test";
 
 describe("encoder", () => {
   test("simple", () => {
