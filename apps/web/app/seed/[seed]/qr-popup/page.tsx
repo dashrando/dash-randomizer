@@ -6,8 +6,9 @@ type SeedParams = {
   seed: string
 }
 
-export default function QRPage({ params }: { params: SeedParams }) {
-  const headers = getHeaders()
+export default async function QRPage(props: { params: Promise<SeedParams> }) {
+  const params = await props.params;
+  const headers = await getHeaders()
   const pathname = `/seed/${params.seed}`
   const displayUrl = `${headers.get('x-forwarded-host')}${pathname}`
   const proto = headers.get('x-forwarded-proto')

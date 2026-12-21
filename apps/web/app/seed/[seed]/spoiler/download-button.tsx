@@ -5,7 +5,7 @@ import { saveAs } from 'file-saver'
 import { ArrowDown } from 'react-feather'
 
 function downloadFile(data: Uint8Array, filename: string) {
-  saveAs(new Blob([data!]), filename);
+  saveAs(new Blob([new Uint8Array(data)]), filename);
 }
 
 export default function DownloadButton({ data, raceKey }: { data: any, raceKey: string }) {

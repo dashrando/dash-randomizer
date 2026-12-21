@@ -18,7 +18,7 @@ const getBody = async (req: Request) => {
 }
 
 export async function POST(req: Request) {
-  const cookieStore = cookies()
+  const cookieStore = await cookies()
   const token = cookieStore.get('dash-auth')?.value as string|undefined
   const secret = process.env.ADMIN_SECRET
   const isAdmin = token && token === secret

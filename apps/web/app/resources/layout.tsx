@@ -1,13 +1,10 @@
-import type { NextPage } from 'next'
 import { Wrapper } from '@/app/components/wrapper'
 import { PropsWithChildren } from 'react'
 
-const ResourcesLayout: NextPage = (props: PropsWithChildren) => {
+export default function ResourcesLayout({ children }: PropsWithChildren) {
    return (
       <Wrapper>
-         {props.children}
+         {children}
       </Wrapper>
    )
 }
-
-export default ResourcesLayout

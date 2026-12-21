@@ -9,15 +9,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@radix-ui/react-tabs": "^1.0.3",
     "@radix-ui/react-tooltip": "^1.0.7",
-    "@sentry/nextjs": "^7.77.0",
+    "@sentry/nextjs": "11.28.0",
     "@types/node": "26.6.12",
-    "@types/react": "18.0.31",
-    "@types/react-dom": "18.0.11",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "@vercel/edge-config": "^0.4.1",
     "@vercel/kv": "^1.0.1",
     "buffer": "^6.0.3",
@@ -33,11 +33,11 @@
     "idb-keyval": "^6.2.1",
     "lz-string": "^1.5.0",
     "nanoid": "^5.0.7",
-    "next": "^14.0.1",
+    "next": "16.5.3",
     "prettier": "^2.8.7",
     "qrcode": "^1.5.3",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-dropzone": "^14.2.3",
     "react-feather": "^2.0.10",
     "react-hook-form": "^7.44.3",
@@ -46,7 +46,7 @@
     "react-transition-group": "^4.4.5",
     "sonner": "^1.1.0",
     "swr": "^2.1.5",
-    "typescript": "5.0.3"
+    "typescript": "5.9.3"
   },
   "devDependencies": {
     "@types/file-saver": "^2.0.5",

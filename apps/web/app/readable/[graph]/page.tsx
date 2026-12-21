@@ -6,7 +6,8 @@ import { MajorDistributionMode, MapLayout } from "core/params";
 import LoadoutChecks from "./loadout";
 import { cn } from "@/lib/utils";
 
-export async function generateMetadata ({ params }: { params: { graph: string } }) {
+export async function generateMetadata(props: { params: Promise<{ graph: string }> }) {
+  const params = await props.params;
   const name = getGraphName(params.graph)
   return {
     title: `Readable Logic - ${name} - DASH`,
@@ -40,7 +41,8 @@ const getMajorMode = (graph: string) => {
   }
 }
 
-const LogicPage = ({ params }: { params: { graph: string }}) => {
+const LogicPage = async (props: { params: Promise<{ graph: string }>}) => {
+  const params = await props.params;
   const hasArea = params.graph.includes('area')
   const majorMode = getMajorMode(params.graph)
   const graph = loadGraph(

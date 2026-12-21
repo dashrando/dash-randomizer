@@ -9,7 +9,8 @@
     "GIT_BRANCH",
     "GIT_REPO",
     "KV_REST_API_URL",
-    "KV_REST_API_TOKEN"
+    "KV_REST_API_TOKEN",
+    "NEXT_RUNTIME"
   ],
   "tasks": {
     "build": {
@@ -22,7 +23,8 @@
         "GIT_BRANCH",
         "GIT_REPO",
         "KV_REST_API_URL",
-        "KV_REST_API_TOKEN"
+        "KV_REST_API_TOKEN",
+        "NEXT_RUNTIME"
       ],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
