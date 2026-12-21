@@ -16,9 +16,5 @@
   "engines": {
     "node": "26.x"
   },
-  "dependencies": {
-    "class-variance-authority": "^0.4.0",
-    "clsx": "^1.2.1"
-  },
   "packageManager": "pnpm@12.30.1"
 }

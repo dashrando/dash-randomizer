@@ -7,14 +7,3 @@ export function downloadFile(data: Uint8Array, filename: string, seedKey: string
   const now = new Date()
   set(seedKey, now)
 }
-
-export const hasDownloadedSeed = async (seedKey: string) => {
-  try {
-    const hasDownloaded = await get(seedKey)
-    if (hasDownloaded) {
-      return true
-    }
-  } catch (_) {
-    return false
-  }
-}

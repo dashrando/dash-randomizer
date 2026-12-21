@@ -11,19 +11,6 @@ import getEnv from '@/lib/env'
 
 const env = getEnv()
 
-export default function Header() {
-  return (
-    <div id="header">
-      <Link href="/">
-        <img
-          src="/images/dashLogo-noBG.png"
-          alt="Super Metroid DASH Randomizer"
-        />
-      </Link>
-    </div>
-  );
-}
-
 export type HeaderLink = {
   href: string
   label: string
@@ -148,3 +135,5 @@ export const NewHeader = ({ borderless = false }: { borderless?: boolean }) => {
     </div>
   )
 }
+
+export default NewHeader

@@ -96,26 +96,6 @@ const nextConfig = {
       }
     ];
   },
-  rewrites: async () => {
-    return [
-      {
-        source: "/homepage",
-        destination: "/index.html",
-      },
-      {
-        source: "/updates",
-        destination: "/updates.html",
-      },
-      {
-        source: "/sgl2020",
-        destination: "/sgl2020.html",
-      },
-      {
-        source: "/tournament",
-        destination: "/tournament.html",
-      }
-    ];
-  },
   transpilePackages: ['core']
 };
 

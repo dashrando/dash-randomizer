@@ -12,15 +12,12 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@radix-ui/react-tabs": "^1.0.3",
     "@radix-ui/react-tooltip": "^1.0.7",
     "@sentry/nextjs": "11.28.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vercel/edge-config": "^0.4.1",
     "@vercel/kv": "^1.0.1",
-    "buffer": "^6.0.3",
     "class-variance-authority": "^0.5.1",
     "clsx": "^1.2.1",
     "cmdk": "^0.2.0",
@@ -31,7 +28,6 @@
     "eslint-config-next": "13.2.4",
     "file-saver": "^2.0.5",
     "idb-keyval": "^6.2.1",
-    "lz-string": "^1.5.0",
     "nanoid": "^5.0.7",
     "next": "16.5.3",
     "prettier": "^2.8.7",
@@ -42,7 +38,6 @@
     "react-feather": "^2.0.10",
     "react-hook-form": "^7.44.3",
     "react-player": "^2.12.0",
-    "react-syntax-highlighter": "^15.5.0",
     "react-transition-group": "^4.4.5",
     "sonner": "^1.1.0",
     "swr": "^2.1.5",
@@ -55,7 +50,6 @@
     "@types/react-syntax-highlighter": "^15.5.6",
     "@types/react-transition-group": "^4.4.6",
     "eslint-config-prettier": "^8.8.0",
-    "eslint-config-turbo": "^1.9.3",
-    "eslint-plugin-react": "^7.32.2"
+    "eslint-config-turbo": "^1.9.3"
   }
 }
